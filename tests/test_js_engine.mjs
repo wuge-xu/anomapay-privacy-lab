@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const E = require("../docs/lab_engine.js");
 
 test("JS engine executes Mint -> Transfer -> Burn and preserves supply conservation", async () => {
@@ -28,7 +30,7 @@ test("JS engine executes Mint -> Transfer -> Burn and preserves supply conservat
 });
 
 test("JS engine WebCrypto SHA-256 matches Python manifest digest byte-for-byte", async () => {
-  const manifestPath = path.resolve("docs/lab_manifest.json");
+  const manifestPath = path.resolve(__dirname, "../docs/lab_manifest.json");
   const m = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
   const computed = await E.webCryptoSha256Hex({
     project: m.project,
