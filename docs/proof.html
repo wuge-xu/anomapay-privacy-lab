@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>AnomaPay Privacy Lab — Official Sources &amp; Cryptographic Proof Ledger</title>
+  <style>
+    :root {
+      --bg: #080d14;
+      --panel: #101826;
+      --border: #24344d;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --accent: #00ec97;
+      --accent-2: #38bdf8;
+      --warn: #f0b90b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .mono { font-family: var(--mono); font-size: 12.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); text-transform: uppercase; font-size: 12px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); }
+    .badge-warn { border-color: var(--warn); color: var(--warn); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+      <div>
+        <span class="badge badge-warn">EDUCATIONAL SIMULATION · $0.00 SPENT</span>
+        <span id="proof-webcrypto-badge" class="badge" style="margin-left:8px;">WEBCRYPTO SHA-256: VERIFYING...</span>
+      </div>
+      <a href="index.html">← Back to Interactive Privacy Lab</a>
+    </div>
+
+    <h1>Official Sources &amp; Verification Ledger</h1>
+    <p style="color:var(--muted);">
+      Read-only HTTPS snapshots fetched and SHA-256 hashed from official AnomaPay documentation, HackQuest BNB Privacy Hackathon rules, and public GitHub <code>anoma</code> repositories.
+    </p>
+
+    <div class="card">
+      <h2>Manifest Integrity (Browser WebCrypto Verification)</h2>
+      <div id="manifest-summary" class="mono">Loading lab_manifest.json...</div>
+    </div>
+
+    <div class="card">
+      <h2>Verified Official Documentation Snapshots (HTTP 200 + SHA-256)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>HTTP</th>
+              <th>Bytes</th>
+              <th>SHA-256 Digest</th>
+              <th>Role in AnomaPay Privacy Lab</th>
+            </tr>
+          </thead>
+          <tbody id="sources-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Public GitHub Organization Metadata (<code>github.com/anoma</code>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Repository</th>
+              <th>Language</th>
+              <th>Stars</th>
+              <th>Updated</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="repos-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="lab_engine.js"></script>
+  <script>
+    (async function () {
+      const E = window.AnomaPayLabEngine;
+      const badge = document.getElementById("proof-webcrypto-badge");
+      try {
+        const resp = await fetch("lab_manifest.json");
+        const m = await resp.json();
+        const computed = await E.webCryptoSha256Hex({
+          project: m.project,
+          fetched_at_utc: m.fetched_at_utc,
+          official_sources: m.official_sources,
+          reference_walkthrough: m.reference_walkthrough,
+        });
+        const match = computed === m.manifest_sha256;
+        badge.textContent = match
+          ? `WEBCRYPTO SHA-256 VERIFIED (${computed.slice(0, 14)}…)`
+          : "MANIFEST HASH MISMATCH";
+
+        document.getElementById("manifest-summary").innerHTML =
+          `fetched_at_utc: ${m.fetched_at_utc}<br>` +
+          `expected_manifest_sha256: ${m.manifest_sha256}<br>` +
+          `browser_webcrypto_sha256: ${computed}<br>` +
+          `webcrypto_match: <strong style="color:var(--accent);">${match}</strong>`;
+
+        document.getElementById("sources-tbody").innerHTML = (m.official_sources || []).map((s) => `
+          <tr>
+            <td><a href="${s.url}" target="_blank" rel="noopener"><strong>${s.title}</strong></a><br><span class="mono" style="color:var(--muted);">${s.url}</span></td>
+            <td class="mono" style="color:var(--accent);">${s.http_status}</td>
+            <td class="mono">${s.content_bytes}</td>
+            <td class="mono" style="word-break:break-all;">${s.sha256}</td>
+            <td>${s.role}</td>
+          </tr>
+        `).join("");
+
+        const repos = (m.github_anoma_org && m.github_anoma_org.repositories) || [];
+        document.getElementById("repos-tbody").innerHTML = repos.map((r) => `
+          <tr>
+            <td><a href="${r.html_url}" target="_blank" rel="noopener" class="mono">${r.full_name}</a></td>
+            <td class="mono">${r.language || "—"}</td>
+            <td class="mono">${r.stargazers_count}</td>
+            <td class="mono">${r.updated_at}</td>
+            <td>${r.description || "—"}</td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        badge.textContent = "OFFLINE FALLBACK MODE";
+        document.getElementById("manifest-summary").textContent =
+          "Run via local HTTP server or GitHub Pages to load lab_manifest.json: " + err.message;
+      }
+    })();
+  </script>
+</body>
+</html>

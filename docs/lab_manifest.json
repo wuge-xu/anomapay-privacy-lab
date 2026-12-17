@@ -1,0 +1,845 @@
+{
+  "project": "AnomaPay Privacy Lab",
+  "version": "0.1.0",
+  "simulation_disclaimer": "Educational Simulation ($0.00): Interactive AnomaPay Resource Machine & Privacy Visibility explorer. Zero wallet connection, zero mainnet gas, zero fabricated tx hashes.",
+  "track": "BNB Privacy Hackathon — AnomaPay: Onchain Privacy Made Easy ($10,000 USD)",
+  "fetched_at_utc": "2026-12-17T13:30:42Z",
+  "official_sources": [
+    {
+      "id": "anomapay_intro",
+      "title": "AnomaPay Introduction",
+      "url": "https://docs.anoma.net/anoma-pay-introduction",
+      "http_status": 200,
+      "content_bytes": 146033,
+      "sha256": "6ab445875a37ae62af6669761f5463a6afcad57bad5e9fa4bcd5911132d718cb",
+      "html_title": "Introduction",
+      "excerpt": "Introduction Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best Pract",
+      "role": "Payment model, supported chains (incl. BNB Smart Chain), tokens, Shielded vs. Transparent definitions",
+      "verified": true
+    },
+    {
+      "id": "anoma_sdk_overview",
+      "title": "Anoma App SDK Overview (@anomaorg/anoma-app-sdk)",
+      "url": "https://docs.anoma.net/sdk-overview",
+      "http_status": 200,
+      "content_bytes": 165133,
+      "sha256": "386301612c781e057638875ee79dd13a98164570f7fc1150388ee0ea278a3fa9",
+      "html_title": "Anoma App SDK",
+      "excerpt": "Anoma App SDK Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best Prac",
+      "role": "Domain/API/Lib/WASM architecture, Resources, Pay Addresses, Mint/Transfer/Burn orchestration",
+      "verified": true
+    },
+    {
+      "id": "anomapay_privacy_guarantees",
+      "title": "AnomaPay Privacy Guarantees",
+      "url": "https://docs.anoma.net/anoma-pay-privacy-guarantees",
+      "http_status": 200,
+      "content_bytes": 135285,
+      "sha256": "78c0d076890e973f69809d8a2af58e9821f069a849238f2a5adb9f7eca241e9f",
+      "html_title": "Privacy Guarantees",
+      "excerpt": "Privacy Guarantees Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best",
+      "role": "What is hidden vs. visible (shielding/unshielding on Permit2/Forwarder, proving service witness scope)",
+      "verified": true
+    },
+    {
+      "id": "anomapay_key_management",
+      "title": "Anoma App SDK Key Management",
+      "url": "https://docs.anoma.net/key-management",
+      "http_status": 200,
+      "content_bytes": 253409,
+      "sha256": "e3666e16d2cccade2450aca27a19d205dce855416ba8ad1737634fdc92aad739",
+      "html_title": "Key Management",
+      "excerpt": "Key Management Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best Pra",
+      "role": "Four-key hierarchy (authority, nullifier, encryption, discovery) & Pay Address encoding",
+      "verified": true
+    },
+    {
+      "id": "anomapay_resources",
+      "title": "Anoma App SDK Resources",
+      "url": "https://docs.anoma.net/resources",
+      "http_status": 200,
+      "content_bytes": 280123,
+      "sha256": "3b3fa2a549b5cb1a1ff60307a35441016490399e49a8376928e2478f6caadfe0",
+      "html_title": "Resources",
+      "excerpt": "Resources Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best Practice",
+      "role": "Encrypted UTXO-like resource fields (logic_ref, label_ref, quantity, value_ref, cnk, nonce)",
+      "verified": true
+    },
+    {
+      "id": "anomapay_transfers",
+      "title": "Anoma App SDK Transfers",
+      "url": "https://docs.anoma.net/transfers",
+      "http_status": 200,
+      "content_bytes": 316597,
+      "sha256": "6955b2e634c10d332ce2516f10b4e83317f2c73d5f01fe284ed9c6b48a704f62",
+      "html_title": "Transfers",
+      "excerpt": "Transfers Skip to Content Anoma Docs CTRL K CTRL K Anoma Docs What is Anoma? The Anoma Resource Machine The Anoma Protocol Adapter Generic Calls Anoma Explorer AnomaPay Introduction Architecture Overview Privacy Guarantees Security, Compliance, &amp; Trust Model The Anoma Protocol Adapter Anoma App SDK Overview Getting Started Key Management Resources Transfers Swaps Earn API Clients Best Practice",
+      "role": "Mint (EVM->Shielded), Transfer (Shielded->Shielded), Burn (Shielded->EVM) flows",
+      "verified": true
+    },
+    {
+      "id": "hackquest_bnb_privacy",
+      "title": "HackQuest — BNB Privacy Hackathon (AnomaPay Track)",
+      "url": "https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon",
+      "http_status": 200,
+      "content_bytes": 429255,
+      "sha256": "a1e6ed515ce2933f8b3ba41e927092e3c4a58568621df957043441dc7ad56c1b",
+      "html_title": "BNB Privacy Hackathon - HackQuest",
+      "excerpt": "BNB Privacy Hackathon - HackQuest Learn Explore Course Build Explore Hackathon Project Archive Community Forum Global Event My Community Co-learning Organization Hub More Glossary Blog Faucet Job Station Press Kit Founder Sign in Sign up Back Share Link BNB Privacy Hackathon Build privacy-first payments, DeFi, wallets and agents on BNB Chain in a month-long online hackathon. Start Register Overvie",
+      "role": "Official track brief ($10,000 USD pool), submission requirements, and judging criteria",
+      "verified": true
+    }
+  ],
+  "github_anoma_org": {
+    "url": "https://api.github.com/orgs/anoma/repos?sort=updated&per_page=10",
+    "http_status": 200,
+    "sha256": "df13f4af70d93302b73e72d7704a6869cf170242b1822b56c8c426ed88af39c7",
+    "content_bytes": 51246,
+    "repositories": [
+      {
+        "full_name": "anoma/anoma",
+        "html_url": "https://github.com/anoma/anoma",
+        "description": "Reference implementation of Anoma",
+        "stargazers_count": 33481,
+        "language": "Elixir",
+        "updated_at": "2026-12-17T11:16:04Z"
+      },
+      {
+        "full_name": "anoma/anoma-applib",
+        "html_url": "https://github.com/anoma/anoma-applib",
+        "description": "A library for intent-centric application development.",
+        "stargazers_count": 9,
+        "language": null,
+        "updated_at": "2026-12-15T14:46:42Z"
+      },
+      {
+        "full_name": "anoma/anoma-local",
+        "html_url": "https://github.com/anoma/anoma-local",
+        "description": null,
+        "stargazers_count": 0,
+        "language": "Rust",
+        "updated_at": "2026-12-15T10:30:46Z"
+      },
+      {
+        "full_name": "anoma/juvix-mkdocs",
+        "html_url": "https://github.com/anoma/juvix-mkdocs",
+        "description": "Beautiful documentation websites using Mkdocs and Juvix support",
+        "stargazers_count": 1,
+        "language": "JavaScript",
+        "updated_at": "2026-12-14T09:25:57Z"
+      },
+      {
+        "full_name": "anoma/vamp-ir",
+        "html_url": "https://github.com/anoma/vamp-ir",
+        "description": "Vamp-IR is a proof-system-agnostic language for writing arithmetic circuits",
+        "stargazers_count": 163,
+        "language": "Rust",
+        "updated_at": "2026-12-11T13:00:40Z"
+      },
+      {
+        "full_name": "anoma/juvix",
+        "html_url": "https://github.com/anoma/juvix",
+        "description": "A language for intent-centric and declarative decentralised applications",
+        "stargazers_count": 509,
+        "language": "Haskell",
+        "updated_at": "2026-12-11T12:59:58Z"
+      },
+      {
+        "full_name": "anoma/zillions",
+        "html_url": "https://github.com/anoma/zillions",
+        "description": null,
+        "stargazers_count": 11,
+        "language": "TypeScript",
+        "updated_at": "2026-12-05T18:40:20Z"
+      },
+      {
+        "full_name": "anoma/neptune",
+        "html_url": "https://github.com/anoma/neptune",
+        "description": "Rust Poseidon implementation (contact: @porcuquine)",
+        "stargazers_count": 0,
+        "language": null,
+        "updated_at": "2026-12-04T08:57:28Z"
+      },
+      {
+        "full_name": "anoma/bellpepper",
+        "html_url": "https://github.com/anoma/bellpepper",
+        "description": "SNARK Circuit library inspired by bellman/bellperson (contact: @porcuquine)",
+        "stargazers_count": 0,
+        "language": null,
+        "updated_at": "2026-12-04T04:32:52Z"
+      },
+      {
+        "full_name": "anoma/risc0-solana",
+        "html_url": "https://github.com/anoma/risc0-solana",
+        "description": null,
+        "stargazers_count": 0,
+        "language": "TypeScript",
+        "updated_at": "2026-11-30T16:12:06Z"
+      }
+    ]
+  },
+  "mechanism_mapping": [
+    {
+      "concept": "Shielded Pool & Protocol Adapter",
+      "official_doc_source": "https://docs.anoma.net/anoma-pay-introduction",
+      "official_mechanism": "Anoma Protocol Adapter smart contract deployed on EVM chains (including BNB Smart Chain) acts as the anchor controlling shielded funds via Forwarder contracts and Permit2.",
+      "lab_simulation_representation": "Educational Simulation: ProtocolAdapterLedger tracks public pool TVL per token while keeping internal shielded resource ownership opaque to public observers."
+    },
+    {
+      "concept": "Discrete Encrypted Resources & Commitments",
+      "official_doc_source": "https://docs.anoma.net/resources",
+      "official_mechanism": "Value is stored as immutable encrypted resources (logic_ref, label_ref, quantity, value_ref, nk commitment cnk, nonce, is_ephemeral) rather than plaintext account balances.",
+      "lab_simulation_representation": "Educational Simulation: Resource objects with deterministic SHA-256 commitment_sha256, nonce, owner cnk binding, and UNSPENT/SPENT lifecycle."
+    },
+    {
+      "concept": "Nullifiers & Double-Spend Prevention",
+      "official_doc_source": "https://docs.anoma.net/key-management",
+      "official_mechanism": "Spending a resource derives a unique nullifier from the private nullifier key (nk) matching baked-in cnk = SHA-256(nk), queried via EnvioClient GraphQL.",
+      "lab_simulation_representation": "Educational Simulation: Deterministic nullifier_sha256 derived on consume and checked against spent_nullifiers set (fail-closed NullifierAlreadySpentError)."
+    },
+    {
+      "concept": "Four-Key Hierarchy & Pay Addresses",
+      "official_doc_source": "https://docs.anoma.net/key-management",
+      "official_mechanism": "UserKeyring combines authorityKeyPair, nullifierKeyPair, encryptionKeyPair, and discoveryKeyPair into a shareable Pay Address for receiving encrypted resources.",
+      "lab_simulation_representation": "Educational Simulation: Simulated public-only key fingerprints and pay_address labels (zero real private keys or wallet connections)."
+    },
+    {
+      "concept": "Mint / Shielded Transfer / Burn Lifecycle",
+      "official_doc_source": "https://docs.anoma.net/transfers",
+      "official_mechanism": "Mint moves ERC-20 tokens from EVM via Permit2 into shielded resources; Transfer consumes/creates shielded resources privately; Burn withdraws back to an EVM address.",
+      "lab_simulation_representation": "Educational Simulation: Interactive state machine enforcing total balance conservation across Mint, Shielded Transfer, and Burn with one-click Reset Demo."
+    },
+    {
+      "concept": "Honest Privacy Boundaries",
+      "official_doc_source": "https://docs.anoma.net/anoma-pay-privacy-guarantees",
+      "official_mechanism": "Internal shielded transfers hide sender, recipient, and amount on-chain. However, initial Mint deposit and final Burn withdrawal EVM addresses are public, and Proving/Transaction services see witness data during proof generation.",
+      "lab_simulation_representation": "Educational Simulation: Three-Perspective Privacy Visibility Explorer explicitly compares Sender, Recipient, and Public Observer views and discloses Proving Service witness scope."
+    }
+  ],
+  "curriculum": {
+    "onboarding_steps": [
+      {
+        "step_number": 1,
+        "title": "Transparent EVM Balances vs. the Shielded Pool",
+        "summary": "On public EVM chains like BNB Smart Chain, anyone knowing your 0x address can inspect your ERC-20 balance and counterparties. AnomaPay introduces a Shielded Pool anchored by the Anoma Protocol Adapter and Forwarder contracts.",
+        "key_takeaway": "Mint (Deposit) moves ERC-20 tokens via Permit2 into the shielded pool. While total pool TVL is public, ownership inside the pool is encrypted.",
+        "try_in_lab": "Run a Mint (e.g., Alice deposits 250 USDC) and watch total supply remain strictly conserved.",
+        "official_ref": "https://docs.anoma.net/anoma-pay-introduction"
+      },
+      {
+        "step_number": 2,
+        "title": "ARM Resources, Commitments & Nullifiers",
+        "summary": "Instead of plaintext account balances, the Anoma Resource Machine (ARM) stores value as immutable encrypted Resources. Each transfer consumes existing resources (emitting unique nullifier tags) and creates new encrypted resource commitments.",
+        "key_takeaway": "Nullifiers prevent double-spends (verified via Envio GraphQL) without revealing which prior commitment was spent—breaking public transaction graph linkability.",
+        "try_in_lab": "Run a Shielded Transfer (Alice -> Bob 100 USDC) and test the Double-Spend Nullifier Guard.",
+        "official_ref": "https://docs.anoma.net/resources"
+      },
+      {
+        "step_number": 3,
+        "title": "Four-Key Hierarchy & Honest Privacy Boundaries",
+        "summary": "Every AnomaPay UserKeyring contains 4 key pairs: Authority (signs action tree), Nullifier (cnk = SHA-256(nk)), Encryption (decrypts own balances), and Discovery (lets the Indexer route incoming notes), encoded into one shareable Pay Address.",
+        "key_takeaway": "Internal shielded transfers hide sender, recipient, and amount on-chain. However, Mint deposits and Burn withdrawals touch public EVM addresses, and the Proving Service sees witness data during proof generation (though it cannot spend your funds).",
+        "try_in_lab": "Compare Sender, Recipient, and Public Observer views across Mint, Transfer, and Burn.",
+        "official_ref": "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+      }
+    ],
+    "quiz_questions": [
+      {
+        "id": "q1",
+        "question": "In AnomaPay on BNB Smart Chain, what happens to the total Shielded Pool TVL during an internal Shielded Transfer between Alice and Bob?",
+        "options": [
+          "It increases by the transfer amount.",
+          "It stays unchanged while old resource nullifiers are spent and new encrypted commitments are created.",
+          "It resets to zero after each proof."
+        ],
+        "correct_index": 1,
+        "explanation": "An internal Shielded Transfer consumes Alice's shielded resource(s) and creates new encrypted resource(s) inside the same pool—total pool TVL remains unchanged.",
+        "official_ref": "https://docs.anoma.net/transfers"
+      },
+      {
+        "id": "q2",
+        "question": "Which key pair in @anomaorg/anoma-app-sdk's four-key UserKeyring proves the right to spend a resource via a unique tag without revealing which commitment was consumed?",
+        "options": [
+          "discoveryKeyPair",
+          "encryptionKeyPair",
+          "nullifierKeyPair (with cnk = SHA-256(nk))"
+        ],
+        "correct_index": 2,
+        "explanation": "The nullifier key commitment (cnk) is baked into each resource; spending derives a unique nullifier from nk so double-spends are blocked while preserving unlinkability.",
+        "official_ref": "https://docs.anoma.net/key-management"
+      },
+      {
+        "id": "q3",
+        "question": "According to AnomaPay's official Privacy Guarantees, what remains visible on-chain to a Public Observer?",
+        "options": [
+          "Only internal shielded transfer amounts.",
+          "Initial Mint (deposit) and final Burn (withdrawal) EVM addresses/amounts, plus total pool balance, spent nullifiers, and encrypted blobs.",
+          "Nothing at all is ever visible on EVM."
+        ],
+        "correct_index": 1,
+        "explanation": "Shielding (Mint via Permit2/Forwarder) and unshielding (Burn) interact with public EVM addresses. Internal shielded transfers hide sender, recipient, and amount on-chain.",
+        "official_ref": "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+      },
+      {
+        "id": "q4",
+        "question": "Can AnomaPay's Proving Service or Transaction Service steal a user's shielded funds when generating a zero-knowledge proof?",
+        "options": [
+          "No—private keys authorizing resource consumption remain client-side, though the Proving Service temporarily sees witness metadata during proving.",
+          "Yes—users must upload their raw authority private key to the Proving Service.",
+          "Proving Services only operate on centralized SQL databases without proofs."
+        ],
+        "correct_index": 0,
+        "explanation": "Per docs.anoma.net/anoma-pay-privacy-guarantees, private keys stay on the user's device, so the Proving Service cannot steal funds even though it receives witness data to generate proofs.",
+        "official_ref": "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+      },
+      {
+        "id": "q5",
+        "question": "What does a shareable AnomaPay Pay Address encode?",
+        "options": [
+          "Only a single 20-byte EVM 0x address.",
+          "The user's four public keys (authority, nullifier, encryption, discovery) so senders can encrypt resources for the recipient.",
+          "A user's unencrypted private mnemonic phrase."
+        ],
+        "correct_index": 1,
+        "explanation": "Pay Addresses encode a user's four public keys into a single shareable string; senders decode it to encrypt new resources for the recipient.",
+        "official_ref": "https://docs.anoma.net/sdk-overview"
+      }
+    ]
+  },
+  "reference_walkthrough": {
+    "events": [
+      {
+        "event_id": "evt-0001",
+        "operation": "MINT",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "token": "USDC",
+        "amount": 250.0,
+        "amount_cents": 25000,
+        "actor": "alice",
+        "recipient": "alice",
+        "evm_source": "0xA11CE00000000000000000000000000000000001",
+        "evm_destination": null,
+        "consumed_resources": [],
+        "nullifiers": [],
+        "created_resources": [
+          {
+            "resource_id": "res-0001",
+            "owner": "alice",
+            "token": "USDC",
+            "amount": 250.0,
+            "amount_cents": 25000,
+            "nonce": "d8a04b24151e3d4d005f1968",
+            "cnk": "a7b00e739238c72a5c35aee7809a2587942309ad1ace257b966abd4f6623270b",
+            "commitment_sha256": "a2fa1fab44c99f245c0fbc99457b672ed6b8c60a5421813aac6de3694cdc5656",
+            "encrypted_blob_preview": "0xeb4c99cb6b91a64616023a1a1aa7a109e45deb269b3ad245",
+            "status": "UNSPENT",
+            "nullifier_sha256": null,
+            "created_at_step": 1,
+            "spent_at_step": null
+          }
+        ],
+        "pool_tvl_after": 250.0,
+        "conservation_ok": true
+      },
+      {
+        "event_id": "evt-0002",
+        "operation": "TRANSFER",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "token": "USDC",
+        "amount": 100.0,
+        "amount_cents": 10000,
+        "actor": "alice",
+        "recipient": "bob",
+        "evm_source": null,
+        "evm_destination": null,
+        "consumed_resources": [
+          {
+            "resource_id": "res-0001",
+            "owner": "alice",
+            "token": "USDC",
+            "amount": 250.0,
+            "amount_cents": 25000,
+            "nonce": "d8a04b24151e3d4d005f1968",
+            "cnk": "a7b00e739238c72a5c35aee7809a2587942309ad1ace257b966abd4f6623270b",
+            "commitment_sha256": "a2fa1fab44c99f245c0fbc99457b672ed6b8c60a5421813aac6de3694cdc5656",
+            "encrypted_blob_preview": "0xeb4c99cb6b91a64616023a1a1aa7a109e45deb269b3ad245",
+            "status": "SPENT",
+            "nullifier_sha256": "e8578596141d1b6b50e0663dbb28e128bc50fcf6215811f9655aa943f525d30e",
+            "created_at_step": 1,
+            "spent_at_step": 1
+          }
+        ],
+        "nullifiers": [
+          "e8578596141d1b6b50e0663dbb28e128bc50fcf6215811f9655aa943f525d30e"
+        ],
+        "created_resources": [
+          {
+            "resource_id": "res-0002",
+            "owner": "bob",
+            "token": "USDC",
+            "amount": 100.0,
+            "amount_cents": 10000,
+            "nonce": "74a234d1b08985bf177b1787",
+            "cnk": "74cf59f88b060c861575956956d9fc2b3c39afc5c4c4e64646e8a5c21449a3bd",
+            "commitment_sha256": "28014b94bf684b98bf12894bfa93909c1da46e04239035f69dad040384e1ec07",
+            "encrypted_blob_preview": "0x095f175c0a8e4d3c3e9e03ee7ab201c9daaad9d3c4cce4a0",
+            "status": "UNSPENT",
+            "nullifier_sha256": null,
+            "created_at_step": 2,
+            "spent_at_step": null
+          },
+          {
+            "resource_id": "res-0003",
+            "owner": "alice",
+            "token": "USDC",
+            "amount": 150.0,
+            "amount_cents": 15000,
+            "nonce": "a14ed2857670d6bcf6c9b9dc",
+            "cnk": "a7b00e739238c72a5c35aee7809a2587942309ad1ace257b966abd4f6623270b",
+            "commitment_sha256": "d0318aabae1552bb8ebffed99950d97487167d94302bd80d4538955b87859255",
+            "encrypted_blob_preview": "0x8f644abc7d26c40152efe82ddaf91cc7f169c24d7ce63ecc",
+            "status": "UNSPENT",
+            "nullifier_sha256": null,
+            "created_at_step": 3,
+            "spent_at_step": null
+          }
+        ],
+        "pool_tvl_after": 250.0,
+        "conservation_ok": true
+      },
+      {
+        "event_id": "evt-0003",
+        "operation": "BURN",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "token": "USDC",
+        "amount": 40.0,
+        "amount_cents": 4000,
+        "actor": "bob",
+        "recipient": "bob",
+        "evm_source": null,
+        "evm_destination": "0xB0B0000000000000000000000000000000000002",
+        "consumed_resources": [
+          {
+            "resource_id": "res-0002",
+            "owner": "bob",
+            "token": "USDC",
+            "amount": 100.0,
+            "amount_cents": 10000,
+            "nonce": "74a234d1b08985bf177b1787",
+            "cnk": "74cf59f88b060c861575956956d9fc2b3c39afc5c4c4e64646e8a5c21449a3bd",
+            "commitment_sha256": "28014b94bf684b98bf12894bfa93909c1da46e04239035f69dad040384e1ec07",
+            "encrypted_blob_preview": "0x095f175c0a8e4d3c3e9e03ee7ab201c9daaad9d3c4cce4a0",
+            "status": "SPENT",
+            "nullifier_sha256": "40a56cd95420ba56433040f7a7b74c6873831b5c70d4563b752cd7fc0b266732",
+            "created_at_step": 2,
+            "spent_at_step": 3
+          }
+        ],
+        "nullifiers": [
+          "40a56cd95420ba56433040f7a7b74c6873831b5c70d4563b752cd7fc0b266732"
+        ],
+        "created_resources": [
+          {
+            "resource_id": "res-0004",
+            "owner": "bob",
+            "token": "USDC",
+            "amount": 60.0,
+            "amount_cents": 6000,
+            "nonce": "e4675d7e27ac728cdbf93bb9",
+            "cnk": "74cf59f88b060c861575956956d9fc2b3c39afc5c4c4e64646e8a5c21449a3bd",
+            "commitment_sha256": "2c32d6d98bec232e47c225f18372520ebacc052e8a5d302c3a924f92c5617d4c",
+            "encrypted_blob_preview": "0x378349f9791f2cb081075cf1ee644670959071b919249537",
+            "status": "UNSPENT",
+            "nullifier_sha256": null,
+            "created_at_step": 4,
+            "spent_at_step": null
+          }
+        ],
+        "pool_tvl_after": 210.0,
+        "conservation_ok": true
+      }
+    ],
+    "final_snapshot": {
+      "simulation_mode": "EDUCATIONAL_SIMULATION",
+      "chain": "BNB Smart Chain (Simulated Anoma Protocol Adapter)",
+      "users": {
+        "alice": {
+          "id": "alice",
+          "display_name": "Alice (Sender)",
+          "evm_address": "0xA11CE00000000000000000000000000000000001",
+          "transparent": {
+            "USDC": 750.0,
+            "USDT": 500.0,
+            "BNB": 10.0
+          },
+          "shielded": {
+            "USDC": 150.0,
+            "USDT": 0.0,
+            "BNB": 0.0
+          },
+          "keyring_public": {
+            "user_id": "alice",
+            "authority_pub": "0281d6b097386e10fe633ffb84bd5ddfa96513c7b91bb8bf499e05715efe9b7af4",
+            "nullifier_cnk": "a7b00e739238c72a5c35aee7809a2587942309ad1ace257b966abd4f6623270b",
+            "encryption_pub": "03392f39ba19313f3acb89e01329f931ceb7f5cc96510f7086f329a24979124427",
+            "discovery_pub": "027b15abb9d472711f4271a6cd863223ba0364fceef0f3c4a9e5033191e157c3ca",
+            "pay_address": "anomapay1sim_0a1f263d207ce77f3df62b5f9f595336a647"
+          }
+        },
+        "bob": {
+          "id": "bob",
+          "display_name": "Bob (Recipient)",
+          "evm_address": "0xB0B0000000000000000000000000000000000002",
+          "transparent": {
+            "USDC": 290.0,
+            "USDT": 100.0,
+            "BNB": 2.0
+          },
+          "shielded": {
+            "USDC": 60.0,
+            "USDT": 0.0,
+            "BNB": 0.0
+          },
+          "keyring_public": {
+            "user_id": "bob",
+            "authority_pub": "0299100ff2803b4033d7d18d7b0b2dddd46474233d578f232624871c652b11e485",
+            "nullifier_cnk": "74cf59f88b060c861575956956d9fc2b3c39afc5c4c4e64646e8a5c21449a3bd",
+            "encryption_pub": "031cb09dbd23a23cbbecc9b1fafd6a03480dfdf272e2967b799cea499d43aaf906",
+            "discovery_pub": "02ffa68805e553125b059309b9c94445e43b3d2da48b2dc96415520adc36c9ccb6",
+            "pay_address": "anomapay1sim_7dac209f0f79f7fb11e3820cfca06e05d63d"
+          }
+        },
+        "carol": {
+          "id": "carol",
+          "display_name": "Carol (Peer)",
+          "evm_address": "0xCA20100000000000000000000000000000000003",
+          "transparent": {
+            "USDC": 300.0,
+            "USDT": 200.0,
+            "BNB": 3.0
+          },
+          "shielded": {
+            "USDC": 0.0,
+            "USDT": 0.0,
+            "BNB": 0.0
+          },
+          "keyring_public": {
+            "user_id": "carol",
+            "authority_pub": "021f3666b9275097af3757484ef38d1ca5b5130cf19680600f1ac4ca9ba96abfea",
+            "nullifier_cnk": "88d725053ed69d5b306a4d5a8ca275569ac7b6b95dc3b8abb46263bcbffc2f77",
+            "encryption_pub": "03d64aef5e472e88e0433cdf0fd278e745a4d87026df758ecbc103b1fec8abd05a",
+            "discovery_pub": "02de6d1a48fcd3919d63358c3489ba44a5eca894d91bf6629e1bc93f85dd1111b8",
+            "pay_address": "anomapay1sim_531618c9a3c9d5a6649fcf03b0675cdbd3b6"
+          }
+        }
+      },
+      "shielded_pool_tvl": {
+        "USDC": 210.0,
+        "USDT": 0.0,
+        "BNB": 0.0
+      },
+      "unspent_resources_count": 2,
+      "spent_nullifiers_count": 2,
+      "events_count": 3,
+      "invariants": {
+        "conserved": true,
+        "nullifiers_unique": true,
+        "spent_nullifier_count": 2,
+        "tokens": {
+          "USDC": {
+            "initial_supply": 1550.0,
+            "transparent_total": 1340.0,
+            "shielded_pool_tvl": 210.0,
+            "conserved": true
+          },
+          "USDT": {
+            "initial_supply": 800.0,
+            "transparent_total": 800.0,
+            "shielded_pool_tvl": 0.0,
+            "conserved": true
+          },
+          "BNB": {
+            "initial_supply": 15.0,
+            "transparent_total": 15.0,
+            "shielded_pool_tvl": 0.0,
+            "conserved": true
+          }
+        }
+      }
+    },
+    "perspectives_by_op": {
+      "MINT": {
+        "event_id": "evt-0001",
+        "operation": "MINT",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "perspectives": {
+          "sender": {
+            "role": "Sender / Depositor",
+            "actor": "alice",
+            "knows_sender_identity": true,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "operation": "MINT (EVM -> Shielded Pool)",
+              "evm_depositor": "0xA11CE00000000000000000000000000000000001",
+              "token": "USDC",
+              "amount": 250.0,
+              "new_shielded_commitments": [
+                "a2fa1fab44c99f245c0fbc99457b672ed6b8c60a5421813aac6de3694cdc5656"
+              ],
+              "permit2_forwarder_flow": "Signed Permit2 transfer into Anoma Forwarder"
+            }
+          },
+          "recipient": {
+            "role": "Third-Party Peer",
+            "actor": "bob (not involved in Alice's self-shielding Mint)",
+            "knows_sender_identity": true,
+            "knows_recipient_identity": false,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "observation": "Sees public EVM Mint tx into Forwarder, but cannot decrypt Alice's resulting shielded resource.",
+              "decryptable_resources_for_peer": 0
+            }
+          },
+          "public_observer": {
+            "role": "Public On-Chain Observer (EVM + Protocol Adapter)",
+            "knows_sender_identity": true,
+            "knows_recipient_identity": false,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "on_chain_event": "Permit2 Deposit -> Forwarder -> Protocol Adapter Mint",
+              "public_depositor_evm": "0xA11CE00000000000000000000000000000000001",
+              "public_deposit_amount": "250.0 USDC",
+              "new_commitments": [
+                "a2fa1fab44c99f245c0fbc99457b672ed6b8c60a5421813aac6de3694cdc5656"
+              ],
+              "encrypted_resource_blobs": [
+                "0xeb4c99cb6b91a64616023a1a1aa7a109e45deb269b3ad245"
+              ],
+              "pool_tvl_after": "250.0 USDC",
+              "privacy_note": "Initial shielding (Mint) address & amount are public on EVM; subsequent internal transfers are shielded."
+            }
+          }
+        },
+        "trust_boundary_disclosure": {
+          "proving_service_note": "Per AnomaPay Privacy Guarantees (docs.anoma.net/anoma-pay-privacy-guarantees): Currently, the Proving Service and Transaction Service receive transaction witness data to generate zero-knowledge proofs on the user's behalf. They cannot steal funds (authority & nullifier private keys remain client-side), but they do have temporary visibility into witness metadata during proof generation.",
+          "simulation_disclaimer": "Educational Simulation — deterministic local model, zero real ZK proving or mainnet broadcast."
+        },
+        "snapshot_summary": {
+          "conserved": true,
+          "nullifiers_unique": true,
+          "spent_nullifier_count": 2,
+          "tokens": {
+            "USDC": {
+              "initial_supply": 1550.0,
+              "transparent_total": 1340.0,
+              "shielded_pool_tvl": 210.0,
+              "conserved": true
+            },
+            "USDT": {
+              "initial_supply": 800.0,
+              "transparent_total": 800.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            },
+            "BNB": {
+              "initial_supply": 15.0,
+              "transparent_total": 15.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            }
+          }
+        },
+        "receipt_sha256": "8d712996a391cf4f4f71658901c13b92e37ac24b79031d545e0b6df5b9152a77"
+      },
+      "TRANSFER": {
+        "event_id": "evt-0002",
+        "operation": "TRANSFER",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "perspectives": {
+          "sender": {
+            "role": "Sender",
+            "actor": "alice",
+            "knows_sender_identity": true,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "operation": "SHIELDED TRANSFER (Shielded -> Shielded)",
+              "recipient_pay_address_user": "bob",
+              "token": "USDC",
+              "amount": 100.0,
+              "spent_nullifiers": [
+                "e8578596141d1b6b50e0663dbb28e128bc50fcf6215811f9655aa943f525d30e"
+              ],
+              "created_commitments": [
+                "28014b94bf684b98bf12894bfa93909c1da46e04239035f69dad040384e1ec07",
+                "d0318aabae1552bb8ebffed99950d97487167d94302bd80d4538955b87859255"
+              ]
+            }
+          },
+          "recipient": {
+            "role": "Recipient",
+            "actor": "bob",
+            "knows_sender_identity": false,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "operation": "Discovers incoming encrypted resource via discoveryKeyPair",
+              "decrypted_token": "USDC",
+              "decrypted_amount": 100.0,
+              "decrypted_commitment": "28014b94bf684b98bf12894bfa93909c1da46e04239035f69dad040384e1ec07",
+              "sender_other_balances": "HIDDEN (cannot view sender's remaining resources or change note)"
+            }
+          },
+          "public_observer": {
+            "role": "Public On-Chain Observer (EVM + Envio Nullifier Indexer)",
+            "knows_sender_identity": false,
+            "knows_recipient_identity": false,
+            "knows_exact_amount": false,
+            "knows_token_type": false,
+            "visible_fields": {
+              "on_chain_event": "Anoma Protocol Adapter Proof Verified (Shielded Transfer)",
+              "sender": "SHIELDED (Hidden)",
+              "recipient": "SHIELDED (Hidden)",
+              "amount": "SHIELDED (Encrypted in ARM Resource)",
+              "token_type": "SHIELDED (Opaque label_ref inside proof)",
+              "spent_nullifiers": [
+                "e8578596141d1b6b50e0663dbb28e128bc50fcf6215811f9655aa943f525d30e"
+              ],
+              "new_commitments": [
+                "28014b94bf684b98bf12894bfa93909c1da46e04239035f69dad040384e1ec07",
+                "d0318aabae1552bb8ebffed99950d97487167d94302bd80d4538955b87859255"
+              ],
+              "encrypted_resource_blobs": [
+                "0x095f175c0a8e4d3c3e9e03ee7ab201c9daaad9d3c4cce4a0",
+                "0x8f644abc7d26c40152efe82ddaf91cc7f169c24d7ce63ecc"
+              ],
+              "pool_tvl_after": "250.0 USDC (UNCHANGED by internal transfer)"
+            }
+          }
+        },
+        "trust_boundary_disclosure": {
+          "proving_service_note": "Per AnomaPay Privacy Guarantees (docs.anoma.net/anoma-pay-privacy-guarantees): Currently, the Proving Service and Transaction Service receive transaction witness data to generate zero-knowledge proofs on the user's behalf. They cannot steal funds (authority & nullifier private keys remain client-side), but they do have temporary visibility into witness metadata during proof generation.",
+          "simulation_disclaimer": "Educational Simulation — deterministic local model, zero real ZK proving or mainnet broadcast."
+        },
+        "snapshot_summary": {
+          "conserved": true,
+          "nullifiers_unique": true,
+          "spent_nullifier_count": 2,
+          "tokens": {
+            "USDC": {
+              "initial_supply": 1550.0,
+              "transparent_total": 1340.0,
+              "shielded_pool_tvl": 210.0,
+              "conserved": true
+            },
+            "USDT": {
+              "initial_supply": 800.0,
+              "transparent_total": 800.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            },
+            "BNB": {
+              "initial_supply": 15.0,
+              "transparent_total": 15.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            }
+          }
+        },
+        "receipt_sha256": "f810ee2decdc9f596230816b6bf2268d9fbb92a14f39e7c964f594c33aa50ec2"
+      },
+      "BURN": {
+        "event_id": "evt-0003",
+        "operation": "BURN",
+        "simulation_label": "EDUCATIONAL_SIMULATION",
+        "perspectives": {
+          "sender": {
+            "role": "Sender / Withdrawer",
+            "actor": "bob",
+            "knows_sender_identity": true,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "operation": "BURN (Shielded Pool -> EVM)",
+              "consumed_nullifiers": [
+                "40a56cd95420ba56433040f7a7b74c6873831b5c70d4563b752cd7fc0b266732"
+              ],
+              "evm_withdrawal_destination": "0xB0B0000000000000000000000000000000000002",
+              "token": "USDC",
+              "amount": 40.0,
+              "change_commitments": [
+                "2c32d6d98bec232e47c225f18372520ebacc052e8a5d302c3a924f92c5617d4c"
+              ]
+            }
+          },
+          "recipient": {
+            "role": "Third-Party Peer",
+            "actor": "bob (external peer)",
+            "knows_sender_identity": false,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "observation": "Sees public Burn payout to EVM address, but cannot link it to prior internal shielded transfers."
+            }
+          },
+          "public_observer": {
+            "role": "Public On-Chain Observer (EVM + Protocol Adapter)",
+            "knows_sender_identity": false,
+            "knows_recipient_identity": true,
+            "knows_exact_amount": true,
+            "knows_token_type": true,
+            "visible_fields": {
+              "on_chain_event": "Protocol Adapter Burn -> Forwarder -> EVM Payout",
+              "spent_nullifiers": [
+                "40a56cd95420ba56433040f7a7b74c6873831b5c70d4563b752cd7fc0b266732"
+              ],
+              "public_withdrawal_evm": "0xB0B0000000000000000000000000000000000002",
+              "public_withdrawal_amount": "40.0 USDC",
+              "pool_tvl_after": "210.0 USDC",
+              "privacy_note": "Unshielding (Burn) destination EVM address & amount are public, while internal note lineage remains shielded."
+            }
+          }
+        },
+        "trust_boundary_disclosure": {
+          "proving_service_note": "Per AnomaPay Privacy Guarantees (docs.anoma.net/anoma-pay-privacy-guarantees): Currently, the Proving Service and Transaction Service receive transaction witness data to generate zero-knowledge proofs on the user's behalf. They cannot steal funds (authority & nullifier private keys remain client-side), but they do have temporary visibility into witness metadata during proof generation.",
+          "simulation_disclaimer": "Educational Simulation — deterministic local model, zero real ZK proving or mainnet broadcast."
+        },
+        "snapshot_summary": {
+          "conserved": true,
+          "nullifiers_unique": true,
+          "spent_nullifier_count": 2,
+          "tokens": {
+            "USDC": {
+              "initial_supply": 1550.0,
+              "transparent_total": 1340.0,
+              "shielded_pool_tvl": 210.0,
+              "conserved": true
+            },
+            "USDT": {
+              "initial_supply": 800.0,
+              "transparent_total": 800.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            },
+            "BNB": {
+              "initial_supply": 15.0,
+              "transparent_total": 15.0,
+              "shielded_pool_tvl": 0.0,
+              "conserved": true
+            }
+          }
+        },
+        "receipt_sha256": "9dcc32b2da9b394acd200cebe686be001537f135a1614916337854b613035dda"
+      }
+    }
+  },
+  "manifest_sha256": "8835490c128dc64331fd590a805666948bce7b6284ac4044c65d2b95eb2aa572"
+}

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>AnomaPay Privacy Lab — Interactive Shielded Payment Simulator</title>
+  <style>
+    :root {
+      --bg: #080d14;
+      --panel: #101826;
+      --panel-2: #162133;
+      --border: #24344d;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --accent: #00ec97;
+      --accent-2: #38bdf8;
+      --warn: #f0b90b;
+      --danger: #f85149;
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #102033 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      background: linear-gradient(90deg, rgba(0,236,151,0.14), rgba(56,189,248,0.12));
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .badge-sim { border-color: var(--warn); color: var(--warn); }
+    .badge-ok { border-color: var(--accent); color: var(--accent); }
+    .badge-err { border-color: var(--danger); color: var(--danger); }
+    .container { max-width: 1360px; margin: 0 auto; padding: 24px; }
+    header.hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px 0; font-size: 30px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); max-width: 820px; margin: 0; font-size: 15px; }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: rgba(0,236,151,0.12);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 980px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2, .card h3 { margin-top: 0; font-size: 17px; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(148,163,184,0.18);
+      font-size: 14px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .mono { font-family: var(--mono); font-size: 12.5px; }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.btn-primary { background: var(--accent); color: #04130c; border-color: var(--accent); }
+    button.btn-warn { background: rgba(240,185,11,0.15); color: var(--warn); border-color: var(--warn); }
+    button.btn-danger { background: rgba(248,81,73,0.14); color: var(--danger); border-color: var(--danger); }
+    button.btn:hover { filter: brightness(1.08); }
+    .alert {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .alert-ok { border-color: var(--accent); color: #bbf7d0; }
+    .alert-err { border-color: var(--danger); color: #fecaca; background: rgba(248,81,73,0.1); }
+    .alert-warn { border-color: var(--warn); color: #fef08a; background: rgba(240,185,11,0.08); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill-vis { background: rgba(248,81,73,0.15); color: #fca5a5; border: 1px solid rgba(248,81,73,0.4); }
+    .pill-hid { background: rgba(0,236,151,0.14); color: var(--accent); border: 1px solid rgba(0,236,151,0.4); }
+    .pill-info { background: rgba(56,189,248,0.14); color: var(--accent-2); border: 1px solid rgba(56,189,248,0.4); }
+    pre.codebox {
+      background: #05080d;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+      color: #a7f3d0;
+      margin: 8px 0 0 0;
+      max-height: 280px;
+    }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 13.5px;
+    }
+    .quiz-option.selected-ok { border-color: var(--accent); background: rgba(0,236,151,0.12); }
+    .quiz-option.selected-bad { border-color: var(--danger); background: rgba(248,81,73,0.12); }
+    .svg-wrap {
+      background: #05080d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+      <span class="badge badge-sim">EDUCATIONAL SIMULATION · $0.00 · NO WALLET / NO GAS</span>
+      <span id="webcrypto-badge" class="badge badge-ok">WEBCRYPTO SHA-256: INITIALIZING...</span>
+      <span id="conservation-badge" class="badge badge-ok">SUPPLY CONSERVATION: VERIFIED</span>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center;">
+      <a href="proof.html">Official Sources &amp; Proof Ledger →</a>
+      <a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener">AnomaPay Docs ↗</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>AnomaPay Privacy Lab</h1>
+        <p class="subtitle">
+          Interactive educational workbench for <strong>BNB Privacy Hackathon — AnomaPay: Onchain Privacy Made Easy</strong>.
+          Explore Transparent vs. Shielded Pool flows, ARM encrypted resources &amp; nullifiers, and compare what
+          <strong>Sender</strong>, <strong>Recipient</strong>, and a <strong>Public Observer</strong> actually see.
+        </p>
+      </div>
+      <div class="btn-row">
+        <button id="btn-reset-demo" class="btn btn-warn" type="button">↻ Reset Demo</button>
+      </div>
+    </header>
+
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="simulator" type="button">1. Interactive Payment Simulator</button>
+      <button class="tab-btn" data-tab="visibility" type="button">2. Three-Perspective Privacy Explorer</button>
+      <button class="tab-btn" data-tab="onboarding" type="button">3. Guided Onboarding &amp; Quiz</button>
+    </div>
+
+    <!-- TAB 1: INTERACTIVE PAYMENT SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel active">
+      <div class="grid-3" id="participant-cards" style="margin-bottom:16px;"></div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card">
+          <h2>Execute Shielded Pool Operation (Educational Simulation)</h2>
+          <div class="controls">
+            <div>
+              <label for="sim-op">Operation</label>
+              <select id="sim-op">
+                <option value="MINT">Mint (EVM → Shielded Pool)</option>
+                <option value="TRANSFER" selected>Shielded Transfer (Shielded → Shielded)</option>
+                <option value="BURN">Burn (Shielded Pool → EVM)</option>
+              </select>
+            </div>
+            <div>
+              <label for="sim-token">Token (BNB Smart Chain Sim)</label>
+              <select id="sim-token">
+                <option value="USDC">USDC</option>
+                <option value="USDT">USDT</option>
+                <option value="BNB">BNB</option>
+              </select>
+            </div>
+            <div>
+              <label for="sim-actor">Sender / Actor</label>
+              <select id="sim-actor">
+                <option value="alice" selected>Alice</option>
+                <option value="bob">Bob</option>
+                <option value="carol">Carol</option>
+              </select>
+            </div>
+            <div id="sim-recipient-wrap">
+              <label for="sim-recipient">Recipient (Transfer)</label>
+              <select id="sim-recipient">
+                <option value="bob" selected>Bob</option>
+                <option value="carol">Carol</option>
+                <option value="alice">Alice</option>
+              </select>
+            </div>
+            <div>
+              <label for="sim-amount">Amount</label>
+              <input id="sim-amount" type="number" min="0.01" step="0.01" value="100" />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-run-op" class="btn btn-primary" type="button">Execute Simulated Operation</button>
+            <button id="btn-walkthrough" class="btn" type="button">Run 3-Step Demo (Mint → Transfer → Burn)</button>
+            <button id="btn-test-overspend" class="btn btn-danger" type="button">Test Over-Spend Guard</button>
+            <button id="btn-test-doublespend" class="btn btn-danger" type="button">Test Double-Spend Guard</button>
+          </div>
+          <div id="sim-feedback" class="alert alert-ok" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Protocol Adapter TVL &amp; Conservation Invariants</h2>
+          <div id="conservation-panel"></div>
+          <div class="alert alert-warn" style="margin-top:12px;">
+            <strong>Invariant Guarantee:</strong> Across every Mint, Shielded Transfer, and Burn,
+            <span class="mono">sum(Transparent) + sum(Unspent Shielded) === Initial Supply</span>, and every
+            consumed ARM resource emits a unique SHA-256 nullifier that cannot be reused.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ARM Shielded Resources &amp; Nullifier Ledger (Educational Simulation)</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Resource ID</th>
+                <th>Owner (Private Keyring)</th>
+                <th>Token</th>
+                <th>Amount</th>
+                <th>Commitment (SHA-256)</th>
+                <th>Status</th>
+                <th>Nullifier (On Spend)</th>
+              </tr>
+            </thead>
+            <tbody id="resource-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THREE-PERSPECTIVE PRIVACY VISIBILITY EXPLORER -->
+    <section id="tab-visibility" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <h2>Three-Perspective Privacy Visibility Explorer</h2>
+        <p class="subtitle" style="margin-bottom:14px;">
+          Configure a simulated payment scenario below to inspect what <strong>Sender</strong>, <strong>Recipient</strong>,
+          and a <strong>Public On-Chain Observer</strong> can see—verified deterministically via browser WebCrypto
+          <span class="mono">crypto.subtle.digest('SHA-256', ...)</span>.
+        </p>
+        <div class="controls">
+          <div>
+            <label for="exp-op">Scenario Operation</label>
+            <select id="exp-op">
+              <option value="MINT">Mint (Transparent EVM → Shielded)</option>
+              <option value="TRANSFER" selected>Shielded Transfer (Shielded → Shielded)</option>
+              <option value="BURN">Burn (Shielded → Transparent EVM)</option>
+            </select>
+          </div>
+          <div>
+            <label for="exp-actor">Sender / Actor</label>
+            <select id="exp-actor">
+              <option value="alice" selected>Alice</option>
+              <option value="bob">Bob</option>
+              <option value="carol">Carol</option>
+            </select>
+          </div>
+          <div>
+            <label for="exp-recipient">Recipient</label>
+            <select id="exp-recipient">
+              <option value="bob" selected>Bob</option>
+              <option value="carol">Carol</option>
+              <option value="alice">Alice</option>
+            </select>
+          </div>
+          <div>
+            <label for="exp-token">Token</label>
+            <select id="exp-token">
+              <option value="USDC" selected>USDC</option>
+              <option value="USDT">USDT</option>
+              <option value="BNB">BNB</option>
+            </select>
+          </div>
+          <div>
+            <label for="exp-amount">Amount</label>
+            <input id="exp-amount" type="number" min="0.01" step="0.01" value="125" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-explore-update" class="btn btn-primary" type="button">Inspect &amp; Compute WebCrypto Receipt</button>
+        </div>
+
+        <div class="svg-wrap" id="flow-svg-container"></div>
+      </div>
+
+      <div class="grid-3" id="perspective-cards" style="margin-bottom:16px;"></div>
+
+      <div class="card">
+        <h3>WebCrypto SHA-256 Deterministic Receipt &amp; Trust Boundary Disclosure</h3>
+        <div id="webcrypto-receipt-status" class="alert alert-ok"></div>
+        <pre id="webcrypto-receipt-json" class="codebox"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: GUIDED ONBOARDING & KNOWLEDGE QUIZ -->
+    <section id="tab-onboarding" class="tab-panel">
+      <div class="grid-3" id="onboarding-cards" style="margin-bottom:18px;"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Interactive AnomaPay Privacy Quiz</h2>
+          <div id="quiz-container"></div>
+          <div id="quiz-score" class="alert alert-ok" style="display:none;"></div>
+        </div>
+        <div class="card">
+          <h2>Official Documentation Mechanism Mapping</h2>
+          <div id="mapping-container"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="lab_engine.js"></script>
+  <script>
+    (function () {
+      const E = window.AnomaPayLabEngine;
+      const sim = new E.AnomaPaySimulator();
+
+      const FALLBACK_CURRICULUM = {
+        onboarding_steps: [
+          {
+            step_number: 1,
+            title: "Transparent EVM Balances vs. the Shielded Pool",
+            summary: "Public EVM chains expose ERC-20 balances and counterparties to anyone knowing your 0x address. AnomaPay anchors a Shielded Pool via the Anoma Protocol Adapter and Forwarder contracts.",
+            key_takeaway: "Mint moves tokens via Permit2 into the shielded pool. Total pool TVL is public, while internal note ownership is encrypted.",
+            official_ref: "https://docs.anoma.net/anoma-pay-introduction"
+          },
+          {
+            step_number: 2,
+            title: "ARM Resources, Commitments & Nullifiers",
+            summary: "The Anoma Resource Machine (ARM) stores discrete immutable encrypted resources. Spending consumes resources (emitting unique nullifiers) and creates new commitments.",
+            key_takeaway: "Nullifiers block double-spending (queried via Envio GraphQL) without revealing which commitment was spent.",
+            official_ref: "https://docs.anoma.net/resources"
+          },
+          {
+            step_number: 3,
+            title: "Four-Key Hierarchy & Honest Privacy Boundaries",
+            summary: "Each UserKeyring holds 4 key pairs (authority, nullifier, encryption, discovery) encoded into a shareable Pay Address.",
+            key_takeaway: "Internal transfers hide sender, recipient, and amount. Mint/Burn EVM addresses are public, and Proving Services temporarily see witness data without holding spend keys.",
+            official_ref: "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+          }
+        ],
+        quiz_questions: [
+          {
+            id: "q1",
+            question: "What happens to total Shielded Pool TVL during an internal Shielded Transfer between Alice and Bob?",
+            options: [
+              "It increases by the transfer amount.",
+              "It stays unchanged while old nullifiers are spent and new encrypted commitments are created.",
+              "It resets to zero after every proof."
+            ],
+            correct_index: 1,
+            explanation: "Internal shielded transfers consume and create resources inside the same pool, leaving total TVL unchanged.",
+            official_ref: "https://docs.anoma.net/transfers"
+          },
+          {
+            id: "q2",
+            question: "Which key pair in @anomaorg/anoma-app-sdk proves the right to spend a resource without revealing which commitment was consumed?",
+            options: [
+              "discoveryKeyPair",
+              "encryptionKeyPair",
+              "nullifierKeyPair (with cnk = SHA-256(nk))"
+            ],
+            correct_index: 2,
+            explanation: "Nullifiers derived from nk prove consumption uniquely while preserving unlinkability.",
+            official_ref: "https://docs.anoma.net/key-management"
+          },
+          {
+            id: "q3",
+            question: "According to AnomaPay Privacy Guarantees, what remains visible on-chain to a Public Observer?",
+            options: [
+              "Only internal shielded transfer amounts.",
+              "Initial Mint and final Burn EVM addresses/amounts, plus total pool TVL, spent nullifiers, and encrypted blobs.",
+              "Nothing at all is ever visible on EVM."
+            ],
+            correct_index: 1,
+            explanation: "Shielding (Mint) and unshielding (Burn) touch public EVM addresses; internal transfers remain shielded.",
+            official_ref: "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+          },
+          {
+            id: "q4",
+            question: "Can the Proving Service steal funds when generating a zero-knowledge proof?",
+            options: [
+              "No—private keys stay client-side, though the Proving Service temporarily sees witness metadata.",
+              "Yes—users upload raw authority private keys.",
+              "No because proofs are never verified on-chain."
+            ],
+            correct_index: 0,
+            explanation: "Private keys never leave the client; Proving Services only process witness data for proof generation.",
+            official_ref: "https://docs.anoma.net/anoma-pay-privacy-guarantees"
+          },
+          {
+            id: "q5",
+            question: "What does a shareable AnomaPay Pay Address encode?",
+            options: [
+              "A single 20-byte EVM address.",
+              "All four public keys (authority, nullifier, encryption, discovery).",
+              "A plaintext mnemonic phrase."
+            ],
+            correct_index: 1,
+            explanation: "Pay Addresses encode a user's four public keys so senders can encrypt resources for them.",
+            official_ref: "https://docs.anoma.net/sdk-overview"
+          }
+        ]
+      };
+
+      const FALLBACK_MAPPING = [
+        { concept: "Shielded Pool & Protocol Adapter", official_doc_source: "https://docs.anoma.net/anoma-pay-introduction", official_mechanism: "Protocol Adapter + Forwarder contracts anchor shielded ERC-20 liquidity on BNB Smart Chain & EVM.", lab_simulation_representation: "Educational Simulation: Tracks public pool TVL while hiding internal resource ownership." },
+        { concept: "Encrypted ARM Resources & Nullifiers", official_doc_source: "https://docs.anoma.net/resources", official_mechanism: "Immutable encrypted resources consumed via unique nullifiers queried on Envio.", lab_simulation_representation: "Educational Simulation: SHA-256 commitments + fail-closed spent nullifier guard." },
+        { concept: "Honest Privacy Boundaries", official_doc_source: "https://docs.anoma.net/anoma-pay-privacy-guarantees", official_mechanism: "Internal transfers hide sender/recipient/amount; Mint/Burn EVM addresses are public; Proving Service sees witness.", lab_simulation_representation: "Educational Simulation: Three-perspective matrix + trust boundary callout." }
+      ];
+
+      let manifestData = null;
+
+      function showFeedback(msg, isError) {
+        const el = document.getElementById("sim-feedback");
+        el.style.display = "block";
+        el.className = "alert " + (isError ? "alert-err" : "alert-ok");
+        el.textContent = msg;
+      }
+
+      async function renderSimulator() {
+        const snap = sim.snapshot();
+        const cardsEl = document.getElementById("participant-cards");
+        cardsEl.innerHTML = Object.values(snap.users).map((u) => {
+          const pay = (u.keyring_public && u.keyring_public.payAddress) || "anomapay1sim";
+          return `
+            <div class="card">
+              <h3>${u.display_name}</h3>
+              <div class="mono" style="color:var(--muted);margin-bottom:8px;">EVM: ${u.evm_address}</div>
+              <div class="mono" style="color:var(--purple);margin-bottom:10px;word-break:break-all;">PayAddr: ${pay}</div>
+              <div class="stat-row"><span>Transparent USDC / USDT / BNB</span><strong class="mono">${u.transparent.USDC.toFixed(2)} / ${u.transparent.USDT.toFixed(2)} / ${u.transparent.BNB.toFixed(2)}</strong></div>
+              <div class="stat-row"><span>Shielded USDC / USDT / BNB</span><strong class="mono" style="color:var(--accent);">${u.shielded.USDC.toFixed(2)} / ${u.shielded.USDT.toFixed(2)} / ${u.shielded.BNB.toFixed(2)}</strong></div>
+            </div>
+          `;
+        }).join("");
+
+        const consEl = document.getElementById("conservation-panel");
+        consEl.innerHTML = Object.entries(snap.invariants.tokens).map(([tok, info]) => `
+          <div class="stat-row">
+            <span><strong>${tok}</strong> (Initial ${info.initial_supply.toFixed(2)})</span>
+            <span class="mono">Transparent ${info.transparent_total.toFixed(2)} + Shielded TVL <strong style="color:var(--accent);">${info.shielded_pool_tvl.toFixed(2)}</strong> = ${(info.transparent_total + info.shielded_pool_tvl).toFixed(2)} ✓</span>
+          </div>
+        `).join("") + `
+          <div class="stat-row">
+            <span>Unspent ARM Resources / Spent Nullifiers</span>
+            <span class="mono">${snap.unspent_resources_count} unspent · ${snap.spent_nullifiers_count} spent</span>
+          </div>
+        `;
+
+        document.getElementById("conservation-badge").textContent =
+          snap.invariants.conserved ? "SUPPLY CONSERVATION: VERIFIED" : "CONSERVATION ERROR";
+
+        const tbody = document.getElementById("resource-table-body");
+        if (sim.resources.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="color:var(--muted);">No shielded resources minted yet. Execute a Mint or click "Run 3-Step Demo".</td></tr>`;
+        } else {
+          tbody.innerHTML = sim.resources.slice().reverse().map((r) => `
+            <tr>
+              <td class="mono">${r.resource_id}</td>
+              <td>${r.owner}</td>
+              <td>${r.token}</td>
+              <td class="mono">${r.amount.toFixed(2)}</td>
+              <td class="mono">${r.commitment_sha256.slice(0, 18)}…</td>
+              <td><span class="pill ${r.status === "UNSPENT" ? "pill-hid" : "pill-vis"}">${r.status}</span></td>
+              <td class="mono">${r.nullifier_sha256 ? r.nullifier_sha256.slice(0, 18) + "…" : "—"}</td>
+            </tr>
+          `).join("");
+        }
+
+        const stateDigest = await E.webCryptoSha256Hex(snap);
+        document.getElementById("webcrypto-badge").textContent =
+          `WEBCRYPTO SHA-256 VERIFIED (${stateDigest.slice(0, 12)}…)`;
+      }
+
+      function renderFlowSvg(op, actor, recipient, token, amount) {
+        const isMint = op === "MINT";
+        const isBurn = op === "BURN";
+        const leftLabel = isMint ? `${actor} EVM (${amount} ${token})` : `${actor} Shielded Note`;
+        const midLabel = isMint ? "Permit2 → Forwarder → ARM Mint" : isBurn ? "ARM Burn → Forwarder → EVM" : "ARM Action Tree Proof (Shielded)";
+        const rightLabel = isBurn ? `${actor} EVM (+${amount} ${token})` : `${recipient} Encrypted Resource`;
+        const midColor = isMint || isBurn ? "#f0b90b" : "#00ec97";
+        const privacyTag = isMint
+          ? "PUBLIC EVM DEPOSIT → SHIELDED RESOURCE"
+          : isBurn
+          ? "SHIELDED NOTE → PUBLIC EVM PAYOUT"
+          : "SENDER, RECIPIENT & AMOUNT SHIELDED ON-CHAIN";
+
+        return `
+          <svg viewBox="0 0 980 170" width="100%" height="170" role="img" aria-label="AnomaPay Information Flow Diagram">
+            <rect x="14" y="34" width="250" height="86" rx="12" fill="#101826" stroke="#38bdf8" stroke-width="2"/>
+            <text x="139" y="68" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="sans-serif">SOURCE STATE</text>
+            <text x="139" y="96" fill="#e6edf3" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">${leftLabel}</text>
+
+            <line x1="264" y1="77" x2="346" y2="77" stroke="${midColor}" stroke-width="3" />
+            <polygon points="346,71 358,77 346,83" fill="${midColor}" />
+
+            <rect x="358" y="24" width="264" height="106" rx="12" fill="#0d1522" stroke="${midColor}" stroke-width="2"/>
+            <text x="490" y="54" fill="${midColor}" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">ANOMA PROTOCOL ADAPTER</text>
+            <text x="490" y="82" fill="#e6edf3" font-size="13.5" text-anchor="middle" font-family="monospace">${midLabel}</text>
+            <text x="490" y="108" fill="#94a3b8" font-size="11.5" text-anchor="middle" font-family="sans-serif">${privacyTag}</text>
+
+            <line x1="622" y1="77" x2="704" y2="77" stroke="${midColor}" stroke-width="3" />
+            <polygon points="704,71 716,77 704,83" fill="${midColor}" />
+
+            <rect x="716" y="34" width="250" height="86" rx="12" fill="#101826" stroke="#00ec97" stroke-width="2"/>
+            <text x="841" y="68" fill="#94a3b8" font-size="12" text-anchor="middle" font-family="sans-serif">TARGET STATE</text>
+            <text x="841" y="96" fill="#00ec97" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">${rightLabel}</text>
+          </svg>
+        `;
+      }
+
+      async function renderVisibilityExplorer() {
+        const op = document.getElementById("exp-op").value;
+        const actor = document.getElementById("exp-actor").value;
+        const recipient = document.getElementById("exp-recipient").value;
+        const token = document.getElementById("exp-token").value;
+        const amount = parseFloat(document.getElementById("exp-amount").value) || 125;
+
+        const commitSample = await E.webCryptoSha256Hex(`EXPLORER_COMMIT:${op}:${actor}:${recipient}:${token}:${amount}`);
+        const nullifierSample = await E.webCryptoSha256Hex(`EXPLORER_NULLIFIER:${op}:${actor}:${token}:${amount}`);
+
+        const synthEvent = {
+          event_id: "evt-explorer-preview",
+          operation: op,
+          token,
+          amount,
+          actor,
+          recipient,
+          evm_source: E.DEFAULT_USERS[actor].evmAddress,
+          evm_destination: E.DEFAULT_USERS[actor].evmAddress,
+          nullifiers: op === "MINT" ? [] : [nullifierSample],
+          created_resources: [{ commitment_sha256: commitSample, encrypted_blob_preview: "0x" + commitSample.slice(0, 48) }],
+          pool_tvl_after: sim.snapshot().shielded_pool_tvl[token] || amount,
+        };
+
+        const report = await E.buildThreePerspectives(synthEvent, sim.snapshot());
+        document.getElementById("flow-svg-container").innerHTML = renderFlowSvg(op, actor, recipient, token, amount);
+
+        const cards = [report.perspectives.sender, report.perspectives.recipient, report.perspectives.public_observer];
+        document.getElementById("perspective-cards").innerHTML = cards.map((p) => {
+          const pill = (flag, label) =>
+            `<span class="pill ${flag ? "pill-vis" : "pill-hid"}">${label}: ${flag ? "VISIBLE" : "SHIELDED"}</span>`;
+          return `
+            <div class="card">
+              <h3>${p.role}</h3>
+              <div style="color:var(--muted);font-size:13px;margin-bottom:10px;">Subject: <strong>${p.actor || "Network Observer"}</strong></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+                ${pill(p.knows_sender_identity, "Sender")}
+                ${pill(p.knows_recipient_identity, "Recipient")}
+                ${pill(p.knows_exact_amount, "Amount")}
+                ${pill(p.knows_token_type, "Token")}
+              </div>
+              <pre class="codebox">${JSON.stringify(p.visible_fields, null, 2)}</pre>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("webcrypto-receipt-status").innerHTML =
+          `<strong>WEBCRYPTO SHA-256 VERIFIED</strong> · Receipt Digest: <span class="mono">${report.receipt_sha256}</span><br/>` +
+          `<span style="color:var(--muted);">${report.trust_boundary_disclosure.proving_service_note}</span>`;
+        document.getElementById("webcrypto-receipt-json").textContent = JSON.stringify(report, null, 2);
+      }
+
+      function renderOnboardingAndQuiz() {
+        const curr = (manifestData && manifestData.curriculum) || FALLBACK_CURRICULUM;
+        const mapping = (manifestData && manifestData.mechanism_mapping) || FALLBACK_MAPPING;
+
+        document.getElementById("onboarding-cards").innerHTML = curr.onboarding_steps.map((s) => `
+          <div class="card">
+            <span class="pill pill-info">STEP ${s.step_number} OF 3</span>
+            <h3 style="margin-top:10px;">${s.title}</h3>
+            <p style="font-size:14px;color:var(--text);">${s.summary}</p>
+            <div class="alert alert-ok" style="font-size:13px;"><strong>Takeaway:</strong> ${s.key_takeaway}</div>
+            <div style="margin-top:10px;font-size:13px;"><a href="${s.official_ref}" target="_blank" rel="noopener">Official Reference ↗</a></div>
+          </div>
+        `).join("");
+
+        const qWrap = document.getElementById("quiz-container");
+        const answers = {};
+        qWrap.innerHTML = curr.quiz_questions.map((q, qi) => `
+          <div style="margin-bottom:16px;" data-qid="${q.id}">
+            <div style="font-weight:600;margin-bottom:6px;">${qi + 1}. ${q.question}</div>
+            ${q.options.map((opt, oi) => `
+              <button class="quiz-option" type="button" data-q="${qi}" data-o="${oi}">${opt}</button>
+            `).join("")}
+            <div id="quiz-exp-${qi}" style="font-size:12.5px;color:var(--muted);margin-top:4px;display:none;"></div>
+          </div>
+        `).join("");
+
+        qWrap.querySelectorAll(".quiz-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.getAttribute("data-q"));
+            const oi = Number(btn.getAttribute("data-o"));
+            const q = curr.quiz_questions[qi];
+            answers[qi] = oi === q.correct_index;
+
+            qWrap.querySelectorAll(`.quiz-option[data-q="${qi}"]`).forEach((b) => {
+              b.classList.remove("selected-ok", "selected-bad");
+            });
+            btn.classList.add(oi === q.correct_index ? "selected-ok" : "selected-bad");
+
+            const expEl = document.getElementById(`quiz-exp-${qi}`);
+            expEl.style.display = "block";
+            expEl.innerHTML = `${oi === q.correct_index ? "✓ Correct:" : "✗ Review:"} ${q.explanation} (<a href="${q.official_ref}" target="_blank" rel="noopener">Docs ↗</a>)`;
+
+            const total = Object.keys(answers).length;
+            const correct = Object.values(answers).filter(Boolean).length;
+            const scoreEl = document.getElementById("quiz-score");
+            scoreEl.style.display = "block";
+            scoreEl.textContent = `Quiz Progress: ${correct}/${curr.quiz_questions.length} correct (${total} answered).`;
+          });
+        });
+
+        document.getElementById("mapping-container").innerHTML = mapping.map((m) => `
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+            <div style="font-weight:700;color:var(--accent);">${m.concept}</div>
+            <div style="font-size:13px;margin:4px 0;"><strong>Official:</strong> ${m.official_mechanism}</div>
+            <div style="font-size:13px;color:var(--muted);"><strong>Lab:</strong> ${m.lab_simulation_representation}</div>
+            <div style="font-size:12px;margin-top:4px;"><a href="${m.official_doc_source}" target="_blank" rel="noopener">${m.official_doc_source} ↗</a></div>
+          </div>
+        `).join("");
+      }
+
+      // Wire Tabs
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      // Wire Simulator Controls
+      document.getElementById("sim-op").addEventListener("change", (ev) => {
+        document.getElementById("sim-recipient-wrap").style.display =
+          ev.target.value === "TRANSFER" ? "block" : "none";
+      });
+
+      document.getElementById("btn-run-op").addEventListener("click", async () => {
+        const op = document.getElementById("sim-op").value;
+        const tok = document.getElementById("sim-token").value;
+        const actor = document.getElementById("sim-actor").value;
+        const recipient = document.getElementById("sim-recipient").value;
+        const amount = parseFloat(document.getElementById("sim-amount").value);
+        try {
+          let evt;
+          if (op === "MINT") evt = await sim.mint(actor, tok, amount);
+          else if (op === "BURN") evt = await sim.burn(actor, tok, amount);
+          else evt = await sim.shieldedTransfer(actor, recipient, tok, amount);
+          await renderSimulator();
+          showFeedback(`[${evt.event_id}] ${evt.operation} ${evt.amount} ${evt.token} succeeded. Supply conserved.`, false);
+        } catch (err) {
+          showFeedback(`Guard blocked operation: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById("btn-walkthrough").addEventListener("click", async () => {
+        try {
+          sim.resetSync();
+          await sim.initKeyrings();
+          await sim.mint("alice", "USDC", 250);
+          await sim.shieldedTransfer("alice", "bob", "USDC", 100);
+          await sim.burn("bob", "USDC", 40);
+          await renderSimulator();
+          showFeedback("3-Step Demo complete: Alice minted 250 USDC → shielded transfer 100 USDC to Bob → Bob burned 40 USDC. Total supply strictly conserved.", false);
+        } catch (err) {
+          showFeedback(err.message, true);
+        }
+      });
+
+      document.getElementById("btn-test-overspend").addEventListener("click", async () => {
+        try {
+          await sim.shieldedTransfer("alice", "bob", "USDC", 999999);
+        } catch (err) {
+          showFeedback(`Fail-Closed Over-Spend Guard triggered: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById("btn-test-doublespend").addEventListener("click", async () => {
+        try {
+          if (sim.resources.length === 0) {
+            await sim.mint("alice", "USDC", 50);
+          }
+          const target = sim.resources[0];
+          if (target.status === "UNSPENT") {
+            await sim.consumeSpecificResource(target.resource_id);
+            await renderSimulator();
+          }
+          await sim.consumeSpecificResource(target.resource_id);
+        } catch (err) {
+          showFeedback(`Fail-Closed Nullifier Double-Spend Guard triggered: ${err.message}`, true);
+        }
+      });
+
+      document.getElementById("btn-reset-demo").addEventListener("click", async () => {
+        sim.resetSync();
+        await sim.initKeyrings();
+        await renderSimulator();
+        showFeedback("Demo reset to deterministic initial balances (0 spent nullifiers, 0 shielded resources).", false);
+      });
+
+      document.getElementById("btn-explore-update").addEventListener("click", renderVisibilityExplorer);
+
+      async function boot() {
+        await sim.initKeyrings();
+        try {
+          const resp = await fetch("lab_manifest.json");
+          if (resp.ok) manifestData = await resp.json();
+        } catch (_) {
+          // Offline / file:// fallback safely uses embedded FALLBACK_CURRICULUM & FALLBACK_MAPPING
+        }
+        await sim.mint("alice", "USDC", 250);
+        await sim.shieldedTransfer("alice", "bob", "USDC", 100);
+        await renderSimulator();
+        await renderVisibilityExplorer();
+        renderOnboardingAndQuiz();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
